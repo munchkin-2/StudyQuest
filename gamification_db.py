@@ -58,6 +58,8 @@ badges = [
     ("Task Master", "complete 10 tasks", "task_master.png"),
     ("7-Day Streak", "study 7 days in a row", "streak_7.png")
     ("Early Bird", "Finish 5 tasks before their deadline", "early_bird.png")
+    ("Level 10", "Reach level 10", "level_10.png"),
+    ("30-Day Streak", "Study 30 days in a row", "streak_30.png"),
 ]
 cur.executemany(
     "insert or ignore into badges (name,description,image) values (?,?,?)",
