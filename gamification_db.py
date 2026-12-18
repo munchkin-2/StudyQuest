@@ -2,7 +2,7 @@ import sqlite3
 conn = sqlite3.connect("studyquest.db")
 cur = conn.cursor()
 
-cur.execute("""create table if not exists users ( id integer primary key autoincrement name text not null")""")
+cur.execute("""create table if not exists users ( id integer primary key autoincrement, name text not null)""")
 cur.execute("""CREATE TABLE IF NOT EXISTS tasks (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id INTEGER NOT NULL,
@@ -13,11 +13,11 @@ cur.execute("""CREATE TABLE IF NOT EXISTS tasks (
     completed_at TEXT,
     FOREIGN KEY (user_id) REFERENCES users(id)
 )""")
-*add my colums to users 
+#add my columns to users 
 for col, definition in [ 
     ("points", "integer default 0"),
     ("level" , "integer default 1"),
-    ("streak", "integer default 0")
+    ("streak", "integer default 0"),
     ("last_active_date",
      "text"),
 ]:
@@ -26,7 +26,7 @@ for col, definition in [
     except sqlite3.OperationalError:
         pass
 
-    cur.execute ("""create table if not exist points_log (id integer primary key autoincrement,
+    cur.execute ("""create table if not exists points_log (id integer primary key autoincrement,
     user_id integer not null,
     points integer not null,
     date text not null,
@@ -43,10 +43,10 @@ cur.execute("""create table if not exists user_badges (
     date_earned text not null,
     primary key (user_id, badge_id),
     foreign key (user_id) references users(id),
-    foreign key (badge_id) reference badges(id)
+    foreign key (badge_id) references badges(id)
 )""")
 # add image file column to badges 
-try 
+try:
   cur.execute("alter table badges add column image text")
 except sqlite3.OperationalError:
     pass
@@ -54,10 +54,10 @@ except sqlite3.OperationalError:
 #sample badges name,description,image file name {check}
 
 badges = [
-    ("First Step", "complete your first task", "first_step.png"),
-    ("Task Master", "complete 10 tasks", "task_master.png"),
-    ("7-Day Streak", "study 7 days in a row", "streak_7.png")
-    ("Early Bird", "Finish 5 tasks before their deadline", "early_bird.png")
+    ("First Step", "Complete your first task", "first_step.png"),
+    ("Task Master", "Complete 10 tasks", "task_master.png"),
+    ("7-Day Streak", "Study 7 days in a row", "streak_7.png"),
+    ("Early Bird", "Finish 5 tasks before their deadline", "early_bird.png"),
     ("Level 10", "Reach level 10", "level_10.png"),
     ("30-Day Streak", "Study 30 days in a row", "streak_30.png"),
 ]
@@ -72,9 +72,10 @@ for name, description, image in badges:
 #sample user and tasks for testing 
 cur.execute("insert into users (name) select 'test user' where not exists ( select 1 from users)")
 cur.execute("""insert into tasks (user_id,title,priority,deadline)
-    select 1, 'math revision', 'high', 2026-12-20'
+    select 1, 'math revision', 'high', '2026-12-20'
     where not exists (select 1 from tasks)""")
 
 conn.commit()
-conn.close()
 print("gamification tables ready.")
+conn.close()
+

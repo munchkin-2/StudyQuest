@@ -13,14 +13,21 @@ DAILY_CAP = 200
 
 def calculate_points(priority, deadline, streak, completed_on=None):
 """Points for completing one task. deadline is text like '2026-12-20."""
+priority = priority.capitalize()
 if priority not in BASE POINTS:
   raise ValueError(f"Unknown priority: {priority}")
 if completed_on is None:
   completed_on = date.today()
   deadline_date = date.fromisosformat(deadline)
+
+ #early bonus: 5 points per day early,capped at 15 
 days_early = max(0, (deadline_date - completed_on).days)
 early_bonus = min(days_early * EARLY_BONUS_PER_DAY, MAX_EARLY_BONUS) 
+
+ #Streak multiplier: +0.1 per streak day, capped at 2.0
 multiplier = min(1.0 + STREAK_STEP * streak, MAX_MULTIPLIER)
+
+#Combine: (base points + early bonus) x multiplier
 return int((BASE_POINTS[priority] + early_bonus) * multiplier)
 def points_earned_today(user_id, today=None):
   """Total points this user has already earned today."""
@@ -28,7 +35,7 @@ def points_earned_today(user_id, today=None):
     today = date.today()
   conn = sqlite3.connect(DB_NAME)
   row = conn.execute(
-    "SELECT COALESCE(SUM(points), 0 FROM points_log WHERE user_id = ? AND date = ?"
+    "SELECT COALESCE(SUM(points), 0 FROM points_log WHERE user_id = ? AND date = ?",
     (user_id, tody.isoformat()),
   ).fetchone()
 conn.close()
