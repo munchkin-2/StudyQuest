@@ -46,7 +46,7 @@ def points_earned_today(user_id, today=None):
 #def takes the points as tasearn and makesure doesnt go above 200
 def apply_daily_cap(points, user_id):
     """Trim the points so the user never goes over the daily cap."""
-    remaining = DAILY_CAP - points_earned_today(user_id)
+    remaining = DAILY_CAP -points_earned_today(user_id)
     return max(0, min(points,remaining))
 
 #card 3 
@@ -88,28 +88,6 @@ def get_title(level):
         return "Scholar"
     return "Beginner"
         
-#test block
-#  #bad priority with a clear error instead of crashing stores in e
-if __name__ == "__main__":
-# Quick tests: these only run when you run this file directly
-   print(calculate_points("High", "2026-12-20", 0, date(2026, 12, 10)))    # 45
-   print(calculate_points("High", "2026-12-20", 3, date(2026, 12, 10)))    # 58
-   print(calculate_points("Medium", "2026-12-20", 0, date(2026, 12, 20)))  # 20
-   print(calculate_points("Low", "2026-12-20", 15, date(2026, 12, 20)))    # 20
-   print(apply_daily_cap(45, 1))
-   print(calculate_points("Medium", "2026-12-20", 0, date(2026, 12, 25)))  # 20
-   try:                                                            
-       calculate_points("Urgent", "2026-12-20", 0)
-   except ValueError as e:
-       print("Error caught:", e) 
 
-       print(update_streak(None, 0, date(2026, 12, 10)))             # 1
-       print(update_streak("2026-12-10", 4, date(2026, 12, 10)))     # 4
-       print(update_streak("2026-12-09", 4, date(2026, 12, 10)))     # 5
-       print(update_streak("2026-12-05", 4, date(2026, 12, 10)))     # 1
-       print(calculate_level(0), calculate_level(49), calculate_level(50))       # 1 1 2
-       print(calculate_level(200), calculate_level(800), calculate_level(4050))  # 3 5 10
-       print(get_title(4), get_title(5), get_title(10))              # Beginner Scholar Master
-       print(level_progress(125))                                    # (2, 50, 200, 50)
 
 
