@@ -69,13 +69,5 @@ cur.executemany(
 for name, description, image in badges:
     cur.execute("UPDATE badges SET image = ? WHERE name = ?", (image, name))
 
-#sample user and tasks for testing 
-cur.execute("insert into users (name) select 'test user' where not exists ( select 1 from users)")
-cur.execute("""insert into tasks (user_id,title,priority,deadline)
-    select 1, 'math revision', 'high', '2026-12-20'
-    where not exists (select 1 from tasks)""")
 
-conn.commit()
-print("gamification tables ready.")
-conn.close()
 
