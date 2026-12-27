@@ -1,0 +1,11 @@
+<!doctype html>
+<html>
+<head>
+  <title>StudyQuest</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <nav><a href="/">Home</a> | <a href="/badges">Badges</a></nav>
+  {% block content %}{% endblock %}
+</body>
+</html>

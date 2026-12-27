@@ -1,0 +1,2 @@
+.badge { display: inline-block; text-align: center; width: 160px; margin: 10px; }
+.locked { filter: grayscale(100%); opacity: 0.4; }
