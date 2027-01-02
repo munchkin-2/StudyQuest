@@ -2,10 +2,18 @@
 <html>
 <head>
   <title>StudyQuest</title>
+  {# finds the stylesheet in the static folder #}
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-  <nav><a href="/">Home</a> | <a href="/badges">Badges</a></nav>
+  <nav><a href="/">Home</a> | <a href="/register">Register</a></nav>
+
+  {# shows success and error messages #}
+  {% for message in get_flashed_messages() %}
+    <p class="flash">{{ message }}</p>
+  {% endfor %}
+
+  {# each page fills this with its own content #}
   {% block content %}{% endblock %}
 </body>
 </html>
