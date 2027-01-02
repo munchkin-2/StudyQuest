@@ -5,7 +5,7 @@ DB_NAME = "studyquest.db"
 MIN_PASSWORD_LENGHT = 8
 
 #create user table if dont have 
-def innit_accounts():
+def innit_users_table():
     conn = sqlite3.connect(DB_NAME)
     conn.execute("""CREATE TABLE IF NOT EXISTS users (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -29,7 +29,7 @@ def validate_registration(name,email,password,confirm):
         return "The two passwords do not match."
     return None 
 
-#creating the account 
+#creating the account mentioned the syarat 
 def register_user(name,email,password,confirm):
     """Try to create an account. Returns (success,message)."""
     name = name.strip() #removes spaces
