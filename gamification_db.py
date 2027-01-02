@@ -2,7 +2,16 @@ import sqlite3
 conn = sqlite3.connect("studyquest.db")
 cur = conn.cursor()
 
-cur.execute("""create table if not exists users ( id integer primary key autoincrement, name text not null)""")
+# the users table must exist first (run users_table.py before this file)
+exists = cur.execute(
+    "SELECT name FROM sqlite_master WHERE type='table' AND name='users'"
+).fetchone()
+if exists is None:
+    print("Run users_table.py first: the users table does not exist yet.")
+    conn.close()
+    raise SystemExit
+
+# TEMPORARY stub: delete this once the real tasks table is merged
 cur.execute("""CREATE TABLE IF NOT EXISTS tasks (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id INTEGER NOT NULL,
@@ -13,30 +22,31 @@ cur.execute("""CREATE TABLE IF NOT EXISTS tasks (
     completed_at TEXT,
     FOREIGN KEY (user_id) REFERENCES users(id)
 )""")
-#add my columns to users 
-for col, definition in [ 
+
+#add my columns to users
+for col, definition in [
     ("points", "integer default 0"),
-    ("level" , "integer default 1"),
+    ("level", "integer default 1"),
     ("streak", "integer default 0"),
-    ("last_active_date",
-     "text"),
+    ("last_active_date", "text"),
 ]:
     try:
         cur.execute(f"alter table users add column {col} {definition}")
     except sqlite3.OperationalError:
         pass
 
-    cur.execute ("""create table if not exists points_log (id integer primary key autoincrement,
+cur.execute("""create table if not exists points_log (
+    id integer primary key autoincrement,
     user_id integer not null,
     points integer not null,
     date text not null,
     foreign key (user_id) references users(id)
-    )""")
-    cur.execute ("""create table if not exists badges(
+)""")
+cur.execute("""create table if not exists badges (
     id integer primary key autoincrement,
     name text not null unique,
     description text not null
-    )""")
+)""")
 cur.execute("""create table if not exists user_badges (
     user_id integer not null,
     badge_id integer not null,
@@ -45,14 +55,14 @@ cur.execute("""create table if not exists user_badges (
     foreign key (user_id) references users(id),
     foreign key (badge_id) references badges(id)
 )""")
-# add image file column to badges 
+
+# add image file column to badges
 try:
-  cur.execute("alter table badges add column image text")
+    cur.execute("alter table badges add column image text")
 except sqlite3.OperationalError:
     pass
 
-#sample badges name,description,image file name {check}
-
+#sample badges name,description,image file name
 badges = [
     ("First Step", "Complete your first task", "first_step.png"),
     ("Task Master", "Complete 10 tasks", "task_master.png"),
@@ -69,5 +79,6 @@ cur.executemany(
 for name, description, image in badges:
     cur.execute("UPDATE badges SET image = ? WHERE name = ?", (image, name))
 
-
-
+conn.commit()
+conn.close()
+print("Gamification tables ready.")
